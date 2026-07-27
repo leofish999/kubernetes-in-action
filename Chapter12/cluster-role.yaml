@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: python-pv-test
+  namespace: foo
+spec:
+  containers:
+  - name: python
+    image: python:3.12-slim
+    command:
+    - sleep
+    - "3600"

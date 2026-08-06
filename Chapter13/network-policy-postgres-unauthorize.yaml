@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: unauthorized-app
+  labels:
+    app: other
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: other
+  template:
+    metadata:
+      labels:
+        app: other
+    spec:
+      containers:
+      - name: unauthorized-app
+        image: alpine
+        command: ["sh", "-c", "sleep 3600"]

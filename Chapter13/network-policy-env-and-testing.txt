@@ -1,0 +1,12 @@
+環境架設:
+gcloud container clusters update kubia     --zone asia-east1-a     --update-addons NetworkPolicy=ENABLED
+gcloud container clusters update kubia  --zone asia-east1-a    --enable-network-policy
+
+測試(可能要等久一點，有時啟動的比較慢會沒效果):
+
+kubectl exec -it deployment/unauthorized-app -- nc -zv -w 3 postgres-service 5432
+預期輸出：nc: postgres-service (x.x.x.x:5432): Operation timed out
+
+kubectl exec -it deployment/webserver -- nc -zv -w 3 postgres-service 5432
+預期輸出：postgres-service (x.x.x.x:5432) open
+

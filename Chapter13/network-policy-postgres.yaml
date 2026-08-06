@@ -6,10 +6,13 @@ spec:
   podSelector:
     matchLabels:
       app: database
+  policyTypes:
+  - Ingress
   ingress:
   - from:
     - podSelector:
         matchLabels:
           app: webserver
     ports:
-    - port: 5432
+    - protocol: TCP
+      port: 5432
